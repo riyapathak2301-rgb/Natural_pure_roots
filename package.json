@@ -1,0 +1,24 @@
+{
+  "name": "pure-roots-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PURE ROOTS botanical skincare storefront and customer account demo",
+  "scripts": {
+    "start": "node server.js",
+    "start:backend": "node server.js",
+    "start:frontend": "python3 -m http.server 8000 --bind 0.0.0.0",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "resend": "^6.50.0"
+  }
+}

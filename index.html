@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover thoughtful botanical skincare from PURE ROOTS. Nature-inspired formulas for your everyday ritual."
+    />
+    <meta name="theme-color" content="#f6f2e9" />
+    <title>PURE ROOTS — Nature's Touch, Your Skin's Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/api-config.js" defer></script>
+    <script src="js/account-api.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement-bar">Free Shipping on Orders Above ₹999 <span aria-hidden="true">✦</span></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="PURE ROOTS home">
+        <span class="brand-mark" aria-hidden="true">p<span>r</span></span>
+        <span class="brand-name">PURE ROOTS<small>BOTANICAL SKINCARE</small></span>
+      </a>
+
+      <button class="menu-toggle icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#bestsellers">Shop</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#routine">Skin Guide</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="account.html">My Account</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="Open product search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button class="icon-button wishlist-open" type="button" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"></path></svg>
+          <span class="action-count wishlist-count" aria-live="polite">0</span>
+        </button>
+        <button class="icon-button cart-open" type="button" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="action-count cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+      <form class="search-panel" role="search" aria-label="Search products">
+        <label class="sr-only" for="product-search">Search products</label>
+        <input id="product-search" type="search" placeholder="Search your next ritual..." autocomplete="off" />
+        <button type="submit" class="button button-dark">Search</button>
+      </form>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="assets/brand/hero-ritual.svg"
+          alt="PURE ROOTS botanical skincare bottles in a leafy setting"
+          fetchpriority="high"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow"><span></span> A softer kind of skincare</p>
+          <h1 id="hero-title">Nature Knows<br />Your Skin Best</h1>
+          <p>Discover the beauty of thoughtful skincare<br class="desktop-break" /> inspired by nature.</p>
+          <div class="hero-buttons">
+            <a class="button button-light" href="#bestsellers">Shop Now <span aria-hidden="true">↗</span></a>
+            <a class="text-link light-link" href="#categories">Explore Collection <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note"><span class="hero-note-line"></span> ROOTED IN NATURE, MADE FOR YOU</div>
+        </div>
+        <div class="hero-index">01 <span>/</span> 03</div>
+      </section>
+
+      <section class="category-section section-pad" id="categories">
+        <div class="section-heading centered">
+          <p class="eyebrow">Find your daily ritual</p>
+          <h2>Care that comes <em>naturally.</em></h2>
+          <p>Simple, considered essentials for every step of your skincare routine.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="#bestsellers" data-search-category="cleanser">
+            <img src="assets/categories/cleanser.svg" alt="PURE ROOTS face cleanser collection" loading="lazy" />
+            <span class="category-overlay"></span>
+            <span class="category-copy"><small>01 / CLEANSE</small><strong>Face Cleansers</strong><span>Discover the collection ↗</span></span>
+          </a>
+          <a class="category-card" href="#bestsellers" data-search-category="serum">
+            <img src="assets/categories/serum.svg" alt="PURE ROOTS face serum collection" loading="lazy" />
+            <span class="category-overlay"></span>
+            <span class="category-copy"><small>02 / TREAT</small><strong>Face Serums</strong><span>Discover the collection ↗</span></span>
+          </a>
+          <a class="category-card" href="#bestsellers" data-search-category="moisturizer">
+            <img src="assets/categories/moisturizer.svg" alt="PURE ROOTS moisturizer collection" loading="lazy" />
+            <span class="category-overlay"></span>
+            <span class="category-copy"><small>03 / NOURISH</small><strong>Moisturizers</strong><span>Discover the collection ↗</span></span>
+          </a>
+          <a class="category-card" href="#bestsellers" data-search-category="toner">
+            <img src="assets/categories/toner.svg" alt="PURE ROOTS toner collection" loading="lazy" />
+            <span class="category-overlay"></span>
+            <span class="category-copy"><small>04 / REFRESH</small><strong>Toners</strong><span>Discover the collection ↗</span></span>
+          </a>
+          <a class="category-card" href="#bestsellers" data-search-category="sunscreen">
+            <img src="assets/categories/sunscreen.svg" alt="PURE ROOTS sunscreen collection" loading="lazy" />
+            <span class="category-overlay"></span>
+            <span class="category-copy"><small>05 / PROTECT</small><strong>Sunscreens</strong><span>Discover the collection ↗</span></span>
+          </a>
+          <a class="category-card" href="#bestsellers" data-search-category="kit">
+            <img src="assets/categories/kit.svg" alt="PURE ROOTS botanical skincare kits" loading="lazy" />
+            <span class="category-overlay"></span>
+            <span class="category-copy"><small>06 / DISCOVER</small><strong>Skincare Kits</strong><span>Discover the collection ↗</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="bestsellers-section section-pad" id="bestsellers">
+        <div class="section-heading section-heading-row">
+          <div><p class="eyebrow">A few of your favourites</p><h2>The daily <em>edit.</em></h2></div>
+          <a class="text-link dark-link" href="#categories">Shop all essentials <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="demo-note"><span aria-hidden="true">ⓘ</span> Demonstration products and prices for preview purposes only.</p>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="no-results" hidden>No products match your search. Try another name or ingredient.</p>
+      </section>
+
+      <section class="values-section section-pad" id="about">
+        <div class="values-intro">
+          <p class="eyebrow">Our point of view</p>
+          <h2>Good care,<br /><em>grounded in nature.</em></h2>
+          <p>We believe a skincare ritual can feel simple, considered, and connected to the world around us.</p>
+          <a class="text-link dark-link" href="#ingredients">Our ingredients <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="values-grid">
+          <article class="value-card"><span class="value-number">01</span><span class="value-icon" aria-hidden="true">✳</span><h3>Nature-inspired ingredients</h3><p>Botanical inspiration, thoughtfully selected for everyday care.</p></article>
+          <article class="value-card"><span class="value-number">02</span><span class="value-icon" aria-hidden="true">◌</span><h3>Thoughtful formulations</h3><p>Considered textures and uncomplicated steps for your routine.</p></article>
+          <article class="value-card"><span class="value-number">03</span><span class="value-icon" aria-hidden="true">⌕</span><h3>Ingredient transparency</h3><p>Clear information to help you choose what feels right for you.</p></article>
+          <article class="value-card"><span class="value-number">04</span><span class="value-icon" aria-hidden="true">♧</span><h3>A lighter footprint</h3><p>We’re working towards a more considered packaging approach.</p></article>
+        </div>
+      </section>
+
+      <section class="ingredient-section section-pad" id="ingredients">
+        <div class="section-heading centered">
+          <p class="eyebrow">A little closer to nature</p>
+          <h2>Meet the <em> botanicals.</em></h2>
+          <p>Inspired by familiar plants, each with a place in our skincare story.</p>
+        </div>
+        <div class="ingredient-grid">
+          <article class="ingredient-card"><img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80" alt="Fresh aloe vera leaves" loading="lazy" /><div><h3>Aloe Vera</h3><p>A familiar botanical often used in lightweight, refreshing skincare.</p></div></article>
+          <article class="ingredient-card"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=80" alt="Neem leaves" loading="lazy" /><div><h3>Neem</h3><p>A leafy plant with a long history in traditional botanical practices.</p></div></article>
+          <article class="ingredient-card"><img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f4?auto=format&fit=crop&w=700&q=80" alt="Golden turmeric root and powder" loading="lazy" /><div><h3>Turmeric</h3><p>A vivid golden root treasured across many food and cultural traditions.</p></div></article>
+          <article class="ingredient-card"><img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=700&q=80" alt="Green tea leaves" loading="lazy" /><div><h3>Green Tea</h3><p>Green tea brings a familiar, fresh botanical note to our inspiration.</p></div></article>
+          <article class="ingredient-card"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80" alt="Soft pink roses in bloom" loading="lazy" /><div><h3>Rose</h3><p>Delicate rose is loved for its soft floral character and gentle aroma.</p></div></article>
+          <article class="ingredient-card"><img src="https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=700&q=80" alt="Chamomile flowers" loading="lazy" /><div><h3>Chamomile</h3><p>A small, daisy-like flower with a quiet place in botanical care.</p></div></article>
+        </div>
+      </section>
+
+      <section class="routine-section section-pad" id="routine">
+        <div class="routine-image">
+          <img src="./assets/brand/routine-ritual.svg" alt="PURE ROOTS skincare essentials">
+          <span class="image-caption">A MOMENT, JUST FOR YOU</span>
+        </div>
+        <div class="routine-content">
+          <p class="eyebrow">Your skin, your rhythm</p>
+          <h2>Make room for<br /><em>a little ritual.</em></h2>
+          <p class="routine-lede">A few considered steps can make everyday care feel like a moment of your own.</p>
+          <div class="routine-steps">
+            <article><span>AM</span><div><h3>Morning Routine</h3><p>Cleanse gently, add a lightweight serum, then moisturize. Finish with a broad-spectrum sunscreen suited to your skin.</p><a href="#bestsellers">Explore morning essentials ↗</a></div></article>
+            <article><span>PM</span><div><h3>Evening Routine</h3><p>Wash away the day, follow with a toner or serum if you like, and finish with a comforting layer of moisturizer.</p><a href="#bestsellers">Explore evening essentials ↗</a></div></article>
+          </div>
+          <p class="routine-disclaimer">Routine suggestions are for general information only. Choose products that suit your skin and follow product directions.</p>
+        </div>
+      </section>
+
+      <section class="testimonials-section section-pad">
+        <div class="section-heading centered">
+          <p class="eyebrow">Kind words, to come</p>
+          <h2>Stories from the <em>community.</em></h2>
+          <p>We’re saving a seat for your story.</p>
+        </div>
+        <div class="testimonial-grid">
+          <blockquote><span class="quote-mark" aria-hidden="true">“</span><p>Your note could be here. We’ll only share customer feedback with permission.</p><footer><span class="avatar-placeholder">Y</span><span><strong>Your story</strong><small>Sample placeholder · not a customer review</small></span></footer></blockquote>
+          <blockquote><span class="quote-mark" aria-hidden="true">“</span><p>A space for an honest note about a favourite ritual, when you’re ready.</p><footer><span class="avatar-placeholder">S</span><span><strong>Someone like you</strong><small>Sample placeholder · not a customer review</small></span></footer></blockquote>
+          <blockquote><span class="quote-mark" aria-hidden="true">“</span><p>Real experiences belong to real people. Yours could be next.</p><footer><span class="avatar-placeholder">R</span><span><strong>Real voices, soon</strong><small>Sample placeholder · not a customer review</small></span></footer></blockquote>
+        </div>
+      </section>
+
+      <section class="newsletter-section" id="contact">
+        <div class="newsletter-leaf" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">A note from nature</p><h2>A little goodness,<br /><em>in your inbox.</em></h2><p>Thoughtful skincare notes, new arrivals, and a little inspiration. No noise.</p></div>
+        <form class="newsletter-form" novalidate>
+          <label for="newsletter-email">Your email address</label>
+          <div class="newsletter-input-row"><input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /><button class="button button-dark" type="submit">Join us <span aria-hidden="true">→</span></button></div>
+          <p class="form-message" aria-live="polite"></p>
+          <small>By subscribing, you agree to receive our occasional emails. Unsubscribe anytime.</small>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand-column">
+          <a class="brand footer-brand" href="#home" aria-label="PURE ROOTS home"><span class="brand-mark" aria-hidden="true">p<span>r</span></span><span class="brand-name">PURE ROOTS<small>BOTANICAL SKINCARE</small></span></a>
+          <p>Nature's Touch,<br />Your Skin's Care.</p>
+          <div class="social-links" aria-label="Social media"><a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer">ig</a><a href="https://www.pinterest.com/" aria-label="Pinterest" target="_blank" rel="noreferrer">p</a><a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noreferrer">f</a></div>
+        </div>
+        <div class="footer-column"><h3>Explore</h3><a href="#bestsellers">Shop all</a><a href="#categories">Collections</a><a href="#ingredients">Ingredients</a><a href="#routine">Skin guide</a></div>
+        <div class="footer-column"><h3>Here to help</h3><a href="mailto:hello@pureroots.example">Get in touch</a><a href="#contact">FAQs</a><a href="#contact">Shipping & returns</a></div>
+        <div class="footer-column"><h3>The fine print</h3><a href="#privacy">Privacy Policy</a><a href="#terms">Terms & Conditions</a><p class="footer-note">Demo storefront. No orders or payments are processed.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> PURE ROOTS. All rights reserved.</span><span>Made with care, inspired by nature <span aria-hidden="true">✳</span></span></div>
+      <span class="sr-only" id="privacy">Privacy Policy information is not available in this demonstration.</span>
+      <span class="sr-only" id="terms">Terms and Conditions information is not available in this demonstration.</span>
+    </footer>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside class="side-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" tabindex="-1">
+      <div class="drawer-header"><div><p class="eyebrow">Your little collection</p><h2 id="drawer-title">Your Bag <span class="drawer-item-count"></span></h2></div><button class="drawer-close icon-button" type="button" aria-label="Close panel">×</button></div>
+      <div class="drawer-content"></div>
+      <div class="drawer-footer" hidden><div class="cart-subtotal"><span>Subtotal</span><strong></strong></div><p>Shipping and any applicable taxes are calculated separately.</p><a class="button button-dark checkout-note" href="cart.html">View full cart</a></div>
+    </aside>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

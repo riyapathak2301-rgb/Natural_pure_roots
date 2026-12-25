@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage your PURE ROOTS customer account, orders, addresses, and wishlist." />
+    <meta name="theme-color" content="#f6f2e9" />
+    <title>My Account — PURE ROOTS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/api-config.js" defer></script>
+    <script src="js/account-api.js" defer></script>
+    <script src="js/account.js" defer></script>
+  </head>
+  <body class="account-page">
+    <div class="announcement-bar">Free Shipping on Orders Above ₹999 <span aria-hidden="true">✦</span></div>
+    <header class="site-header">
+      <a class="brand" href="index.html#home" aria-label="PURE ROOTS home">
+        <span class="brand-mark" aria-hidden="true">p<span>r</span></span>
+        <span class="brand-name">PURE ROOTS<small>BOTANICAL SKINCARE</small></span>
+      </a>
+      <nav class="primary-navigation page-navigation" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#bestsellers">Shop</a>
+        <a href="cart.html">Shopping Cart</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button cart-open" href="cart.html" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="action-count cart-count" aria-live="polite">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="store-page account-main">
+      <section class="account-login-panel" id="account-login" hidden aria-labelledby="account-login-title">
+        <div class="account-login-card">
+          <a class="text-link dark-link" href="index.html#home">← Back to PURE ROOTS</a>
+          <p class="eyebrow">A little space of your own</p>
+          <h1 id="account-login-title">Welcome to your account.</h1>
+          <p class="account-intro">Sign in with a one-time email code. No password needed.</p>
+          <p class="account-service-note" id="account-service-note" hidden></p>
+          <form id="otp-email-form" class="account-form">
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+            <button class="button button-dark" type="submit">Send sign-in code <span aria-hidden="true">→</span></button>
+          </form>
+          <form id="otp-code-form" class="account-form" hidden>
+            <p class="otp-sent-note" id="otp-sent-note"></p>
+            <label for="login-code">Six-digit code</label>
+            <input id="login-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+            <button class="button button-dark" type="submit">Verify and sign in</button>
+            <button class="text-button" id="resend-code" type="button" disabled>Resend code in 60s</button>
+            <button class="text-button" id="change-email" type="button">Use a different email</button>
+          </form>
+          <p class="account-message" id="login-message" role="status" aria-live="polite"></p>
+          <p class="account-privacy-note">Your sign-in code expires in five minutes. We never ask for payment details to sign in.</p>
+        </div>
+      </section>
+
+      <section class="account-dashboard" id="account-dashboard" hidden aria-label="Customer account dashboard">
+        <div class="account-heading">
+          <div>
+            <p class="eyebrow">Your PURE ROOTS space</p>
+            <h1 id="account-welcome">My Account</h1>
+            <p class="account-subheading" id="account-email-heading"></p>
+          </div>
+          <a class="button account-cart-link" href="cart.html">View Shopping Cart <span class="account-cart-count"></span></a>
+        </div>
+        <div class="account-layout">
+          <aside class="account-sidebar" aria-label="Account navigation">
+            <div class="account-identity">
+              <span class="account-avatar" id="account-avatar" aria-hidden="true">P</span>
+              <span><strong id="account-sidebar-name">Your account</strong><small id="account-sidebar-email"></small></span>
+            </div>
+            <nav class="account-nav" aria-label="Account sections">
+              <button type="button" data-account-view="overview" aria-current="page"><span aria-hidden="true">◌</span> Overview</button>
+              <button type="button" data-account-view="orders"><span aria-hidden="true">▤</span> My Orders</button>
+              <button type="button" data-account-view="addresses"><span aria-hidden="true">⌖</span> Saved Addresses</button>
+              <button type="button" data-account-view="wishlist"><span aria-hidden="true">♡</span> Wishlist</button>
+              <button type="button" data-account-view="settings"><span aria-hidden="true">⚙</span> Account Settings</button>
+            </nav>
+            <button class="account-logout" type="button" id="logout-button">Sign out</button>
+          </aside>
+
+          <div class="account-content">
+            <p class="account-message dashboard-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+            <section class="account-view" data-account-panel="overview">
+              <div class="account-view-heading">
+                <p class="eyebrow">A considered routine</p>
+                <h2>Your Account</h2>
+                <p>Keep your profile and little essentials in one place.</p>
+              </div>
+              <div class="account-overview-grid">
+                <article class="account-overview-card">
+                  <span class="account-card-icon" aria-hidden="true">▤</span>
+                  <h3>My Orders</h3>
+                  <p>Keep an eye on your recent orders and their status.</p>
+                  <button type="button" class="text-button" data-open-view="orders">View order history →</button>
+                </article>
+                <article class="account-overview-card">
+                  <span class="account-card-icon" aria-hidden="true">⌖</span>
+                  <h3>Saved Addresses</h3>
+                  <p>Save a delivery address for your next visit.</p>
+                  <button type="button" class="text-button" data-open-view="addresses">Manage addresses →</button>
+                </article>
+                <article class="account-overview-card">
+                  <span class="account-card-icon" aria-hidden="true">♡</span>
+                  <h3>Your Wishlist</h3>
+                  <p>Return to the pieces you have saved for later.</p>
+                  <button type="button" class="text-button" data-open-view="wishlist">View wishlist →</button>
+                </article>
+                <article class="account-overview-card">
+                  <span class="account-card-icon" aria-hidden="true">♧</span>
+                  <h3>Your Shopping Cart</h3>
+                  <p>Your cart stays with you when you sign in.</p>
+                  <a class="text-button" href="cart.html">Continue to cart →</a>
+                </article>
+              </div>
+              <div class="account-profile-card">
+                <div class="account-view-heading account-profile-heading">
+                  <div><p class="eyebrow">Customer profile</p><h2>Your details</h2></div>
+                  <button class="text-button" id="edit-profile-button" type="button">Edit Profile</button>
+                </div>
+                <form id="profile-form" class="account-form profile-form">
+                  <label for="profile-full-name">Full name</label>
+                  <input id="profile-full-name" name="fullName" type="text" maxlength="100" autocomplete="name" disabled />
+                  <label for="profile-email">Email address</label>
+                  <input id="profile-email" name="email" type="email" readonly />
+                  <label for="profile-phone">Phone number</label>
+                  <input id="profile-phone" name="phone" type="tel" inputmode="tel" pattern="[0-9+() -]{8,20}" title="Enter 8 to 20 digits or phone characters." autocomplete="tel" disabled />
+                  <button class="button button-dark" type="submit" disabled>Save Profile</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="account-view" data-account-panel="orders" hidden>
+              <div class="account-view-heading">
+                <p class="eyebrow">Your purchases</p>
+                <h2>My Orders</h2>
+                <p>Order history is private to your account. Demo checkouts are labelled clearly.</p>
+              </div>
+              <div class="order-status-key" aria-label="Order status examples">
+                <span>Order statuses:</span>
+                <span class="order-status">Order Placed</span>
+                <span class="order-status status-processing">Processing</span>
+                <span class="order-status status-shipped">Shipped</span>
+                <span class="order-status status-delivered">Delivered</span>
+                <span class="order-status status-cancelled">Cancelled</span>
+              </div>
+              <div id="orders-list" class="account-list"></div>
+            </section>
+
+            <section class="account-view" data-account-panel="addresses" hidden>
+              <div class="account-view-heading account-view-heading-row">
+                <div><p class="eyebrow">For a smoother delivery</p><h2>Saved Addresses</h2></div>
+                <button class="button button-dark" id="add-address-button" type="button">Add Address <span aria-hidden="true">+</span></button>
+              </div>
+              <form id="address-form" class="account-form address-form" hidden>
+                <h3 id="address-form-title">Add a new address</h3>
+                <input type="hidden" name="addressId" />
+                <div class="address-fields">
+                  <label>Full Name<input name="fullName" type="text" maxlength="100" autocomplete="name" required /></label>
+                  <label>Phone Number<input name="phone" type="tel" inputmode="tel" pattern="[0-9+() -]{8,20}" title="Enter 8 to 20 digits or phone characters." autocomplete="tel" required /></label>
+                  <label>House / Flat Number<input name="houseNumber" type="text" maxlength="100" autocomplete="address-line1" required /></label>
+                  <label>Street / Area<input name="street" type="text" maxlength="160" autocomplete="address-line2" required /></label>
+                  <label>Landmark <span class="optional-label">Optional</span><input name="landmark" type="text" maxlength="160" /></label>
+                  <label>City<input name="city" type="text" maxlength="100" autocomplete="address-level2" required /></label>
+                  <label>State<input name="state" type="text" maxlength="100" autocomplete="address-level1" required /></label>
+                  <label>PIN Code<input name="pinCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" required /></label>
+                  <label>Address Type<select name="addressType" required><option value="Home">Home</option><option value="Work">Work</option></select></label>
+                  <label class="address-default-option"><input name="isDefault" type="checkbox" /> Set as default address</label>
+                </div>
+                <div class="address-form-actions"><button class="button button-dark" type="submit">Save Address</button><button class="text-button" id="cancel-address-button" type="button">Cancel</button></div>
+              </form>
+              <div id="addresses-list" class="account-list"></div>
+            </section>
+
+            <section class="account-view" data-account-panel="wishlist" hidden>
+              <div class="account-view-heading">
+                <p class="eyebrow">Saved for a little later</p>
+                <h2>Your Wishlist</h2>
+              </div>
+              <div id="account-wishlist" class="account-wishlist-grid"></div>
+            </section>
+
+            <section class="account-view" data-account-panel="settings" hidden>
+              <div class="account-view-heading">
+                <p class="eyebrow">Your account, your choices</p>
+                <h2>Account Settings</h2>
+              </div>
+              <article class="settings-card">
+                <h3>Account information</h3>
+                <p>Email address <strong id="settings-email"></strong></p>
+                <p>Phone number <strong id="settings-phone"></strong></p>
+                <button class="text-button" type="button" data-open-view="overview">Edit profile information →</button>
+              </article>
+              <article class="settings-card settings-danger">
+                <h3>Delete account</h3>
+                <p>Deleting your account permanently removes your profile, saved addresses, wishlist, and account order history.</p>
+                <button class="button button-danger" id="delete-account-button" type="button">Delete My Account</button>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="order-detail-dialog" id="order-detail-dialog" aria-labelledby="order-detail-title">
+      <div class="order-dialog-heading">
+        <div><p class="eyebrow">Your order</p><h2 id="order-detail-title">Order details</h2></div>
+        <button class="icon-button" id="close-order-dialog" type="button" aria-label="Close order details">×</button>
+      </div>
+      <div id="order-detail-content"></div>
+    </dialog>
+
+    <footer class="store-page-footer">
+      <a class="text-link dark-link" href="index.html#home">PURE ROOTS · Nature's Touch, Your Skin's Care</a>
+    </footer>
+  </body>
+</html>

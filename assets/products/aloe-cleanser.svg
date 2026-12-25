@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1020" viewBox="0 0 900 1020" role="img" aria-label="PURE ROOTS botanical skincare product">
+      <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#faf9f3"/><stop offset=".58" stop-color="#e9eee2"/><stop offset="1" stop-color="#e4e5d9"/></linearGradient>
+      <linearGradient id="pack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffef9"/><stop offset=".48" stop-color="#f2f0e7"/><stop offset="1" stop-color="#dcdace"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f8f3e7"/><stop offset=".48" stop-color="#fffdf5"/><stop offset="1" stop-color="#d7d0bd"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <filter id="softShadow" x="-40%" y="-30%" width="180%" height="190%"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#3d493c" flood-opacity=".18"/></filter>
+    </defs><rect width="900" height="1020" fill="url(#bg)"/><ellipse cx="450" cy="380" rx="440" ry="390" fill="url(#glow)"/>
+      <circle cx="450" cy="842" r="185" fill="#e9eee2" opacity=".25"/><path d="M0 847q210-45 450 0t450 0v173H0z" fill="#e6e5db" opacity=".72"/>
+      <ellipse cx="455" cy="820" rx="240" ry="32" fill="#687461" opacity=".13"/>
+      <path d="M145 710 Q205 555 300 425" fill="none" stroke="#748b69" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M745 720 Q690 565 615 445" fill="none" stroke="#748b69" stroke-width="5" stroke-linecap="round" opacity=".48"/><ellipse cx="190" cy="630" rx="20" ry="48" transform="rotate(-42 190 630)" fill="#748b69" opacity=".55"/><ellipse cx="220" cy="565" rx="20" ry="48" transform="rotate(42 220 565)" fill="#a5b395" opacity=".55"/><ellipse cx="255" cy="500" rx="20" ry="48" transform="rotate(-42 255 500)" fill="#748b69" opacity=".55"/><ellipse cx="285" cy="450" rx="20" ry="48" transform="rotate(42 285 450)" fill="#a5b395" opacity=".55"/><ellipse cx="700" cy="640" rx="20" ry="48" transform="rotate(42 700 640)" fill="#748b69" opacity=".55"/><ellipse cx="675" cy="575" rx="20" ry="48" transform="rotate(-42 675 575)" fill="#a5b395" opacity=".55"/><ellipse cx="645" cy="515" rx="20" ry="48" transform="rotate(42 645 515)" fill="#748b69" opacity=".55"/><ellipse cx="615" cy="465" rx="20" ry="48" transform="rotate(-42 615 465)" fill="#a5b395" opacity=".55"/>
+      <g opacity=".36" fill="none" stroke="#748b69" stroke-width="2"><circle cx="117" cy="300" r="38"/><circle cx="117" cy="300" r="26"/><path d="M117 247v106M64 300h106"/></g>
+      <g transform="translate(300 280) scale(1.0)" filter="url(#softShadow)"><rect x="82" y="72" width="206" height="422" rx="40" fill="url(#pack)" stroke="#d5d2c7" stroke-width="3"/>
+        <rect x="132" y="24" width="106" height="76" rx="12" fill="#d5d0c4"/><rect x="148" y="4" width="76" height="27" rx="8" fill="#a6a393"/>
+        <path d="M184 8V-12h114q12 0 12 11t-12 11h-60" fill="none" stroke="#a6a393" stroke-width="13" stroke-linecap="round"/><rect x="106" y="250" width="158" height="158" rx="5" fill="#fbf9f2" opacity=".96"/>
+      <text x="185.0" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="1.7" fill="#394a3b">PURE ROOTS</text>
+      <path d="M131 307h108" stroke="#748b69" stroke-width="2" opacity=".75"/>
+      <text x="185.0" y="332" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" fill="#6c7569">BOTANICAL SKINCARE</text>
+      <text x="185.0" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.5" fill="#8a8b7e">ROOTED IN NATURE</text></g>
+      <text x="450" y="957" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" fill="#667061">PURE ROOTS  ·  BOTANICAL SKINCARE</text>
+    </svg>

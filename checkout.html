@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Complete your PURE ROOTS demonstration checkout." />
+    <meta name="theme-color" content="#f6f2e9" />
+    <title>Checkout — PURE ROOTS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/products.js" defer></script>
+    <script src="js/api-config.js" defer></script>
+    <script src="js/account-api.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement-bar">Free Shipping on Orders Above ₹999 <span aria-hidden="true">✦</span></div>
+    <header class="site-header">
+      <a class="brand" href="index.html#home" aria-label="PURE ROOTS home">
+        <span class="brand-mark" aria-hidden="true">p<span>r</span></span>
+        <span class="brand-name">PURE ROOTS<small>BOTANICAL SKINCARE</small></span>
+      </a>
+      <nav class="primary-navigation page-navigation" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#bestsellers">Shop</a>
+        <a href="cart.html">Shopping Cart</a>
+        <a href="account.html">My Account</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button cart-open" href="cart.html" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="action-count cart-count" aria-live="polite">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="store-page section-pad">
+      <div class="store-page-heading">
+        <div>
+          <p class="eyebrow">One last thoughtful step</p>
+          <h1>Delivery Details</h1>
+          <a class="text-link dark-link" href="cart.html">← Back to your cart</a>
+        </div>
+      </div>
+      <div class="checkout-layout">
+        <section class="checkout-form-panel">
+          <h2>Your Details</h2>
+          <p class="checkout-demo-note">Demonstration only: details are not sent or saved, and no payment is taken.</p>
+          <form class="checkout-form">
+            <label for="customer-name">Full name</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" required />
+
+            <label for="customer-email">Email address</label>
+            <input id="customer-email" name="email" type="email" autocomplete="email" required />
+
+            <label for="customer-phone">Phone number</label>
+            <input
+              id="customer-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              pattern="[0-9+() -]{8,20}"
+              title="Enter a phone number with 8 to 20 digits or phone characters."
+              required
+            />
+
+            <label for="delivery-address">Delivery address</label>
+            <textarea id="delivery-address" name="address" rows="4" autocomplete="street-address" required></textarea>
+
+            <button class="button button-dark place-order" type="submit">Place Demo Order</button>
+            <p class="checkout-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <aside class="order-summary checkout-order-summary" aria-labelledby="checkout-summary-title">
+          <p class="eyebrow">A considered collection</p>
+          <h2 id="checkout-summary-title">Order Summary</h2>
+          <div class="checkout-summary-items"></div>
+          <p class="checkout-empty" hidden>Your cart is empty. Add a product before placing an order.</p>
+          <div class="summary-line"><span>Subtotal</span><strong class="checkout-subtotal">₹0</strong></div>
+          <div class="summary-line"><span>Shipping</span><strong class="checkout-shipping">₹0</strong></div>
+          <p class="shipping-note">Complimentary shipping on orders above ₹999.</p>
+          <div class="summary-line summary-total"><span>Total</span><strong class="checkout-total">₹0</strong></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="store-page-footer">
+      <a class="text-link dark-link" href="index.html#home">PURE ROOTS · Nature's Touch, Your Skin's Care</a>
+    </footer>
+  </body>
+</html>
